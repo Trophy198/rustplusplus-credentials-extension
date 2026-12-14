@@ -38,3 +38,6 @@ browser.webRequest.onBeforeSendHeaders.addListener(
     { urls: ['https://companion-rust.facepunch.com/app*'], types: ['main_frame'] },
     ['blocking', 'requestHeaders'],
 );
+
+// The credential page asks for the Facepunch registration (see register.js).
+browser.runtime.onMessage.addListener(RPPRegister.onMessage(RPP.SITE));
