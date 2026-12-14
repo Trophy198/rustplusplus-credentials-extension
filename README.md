@@ -31,13 +31,19 @@ A desktop browser cannot open `rust-plus://`, so the extension:
    2026-10-13; macOS, Linux and Android user agents are redirected). Chrome uses the static
    declarativeNetRequest rule in `rules.json`, Firefox rewrites the header in `background.js`.
 
+4. registers the push token with Facepunch when the credential page asks for it (since
+   1.2.0; `bridge.js` and `register.js`). Facepunch rejects this request when it comes from
+   the site's server, so it is sent from the user's browser. The site prepares the push
+   token and builds the credential from the answer.
+
 The pre-October-2026 `ReactNativeWebView.postMessage` capture (`catcher.js`) is kept as
 a fallback.
 
 ## Layout
 
 - repository root: Chrome (Manifest V3)
-- `firefox/`: Firefox (Manifest V2). `firefox/auth.js` is a copy of `auth.js`.
+- `firefox/`: Firefox (Manifest V2). `auth.js`, `register.js` and `bridge.js` there are
+  copies of the files in the root.
 
 ## Test locally
 
@@ -47,4 +53,4 @@ Firefox: `about:debugging#/runtime/this-firefox` → Load Temporary Add-on → `
 Then open the credential site, click Log In, sign in with Steam; you should land on
 `/display` with your `/credentials add …` command.
 
-`node -e "require('./auth.js')"` loads the shared helper for quick checks.
+`node register.test.js` checks the registration code and that the Firefox copies match.

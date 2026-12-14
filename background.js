@@ -11,7 +11,10 @@
  * gets to the external-protocol prompt. onBeforeRedirect is a second hook in
  * case a Chrome version reports the redirect there instead.
  */
-importScripts('auth.js');
+importScripts('auth.js', 'register.js');
+
+// The credential page asks for the Facepunch registration (see register.js).
+chrome.runtime.onMessage.addListener(RPPRegister.onMessage(RPP.SITE));
 
 chrome.action.onClicked.addListener(function () {
     chrome.tabs.create({ url: RPP.LOGIN_URL });

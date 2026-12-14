@@ -1,11 +1,12 @@
 {
     "name": "rustPlusPlus-Credential-Application",
-    "version": "1.1.1",
+    "version": "1.2.0",
     "manifest_version": 2,
     "description": "Generate Rust+ credentials for the rustplusplus Discord bot from your browser.",
     "background": {
         "scripts": [
             "auth.js",
+            "register.js",
             "background.js"
         ]
     },
@@ -21,6 +22,15 @@
             ],
             "js": [
                 "content.js"
+            ],
+            "run_at": "document_start"
+        },
+        {
+            "matches": [
+                "https://rustplusplus-credentials.netlify.app/*"
+            ],
+            "js": [
+                "bridge.js"
             ],
             "run_at": "document_start"
         }
